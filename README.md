@@ -11,10 +11,10 @@ Instead of treating developers as isolated records, DevGraph models the connecti
 ## Demo
 
 **Live application:**  
-https://YOUR-VERCEL-URL.vercel.app
+https://dev-graph-neon.vercel.app/
 
 **GitHub repository:**  
-https://github.com/YOUR-USERNAME/devgraph
+https://github.com/RiddheshNaik05/devGraph
 
 ---
 
