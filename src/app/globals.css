@@ -3,6 +3,24 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Color Design Tokens */
+  --color-bg-primary: #09090b;
+  --color-bg-secondary: #18181b;
+  --color-bg-tertiary: #27272a;
+  --color-bg-card: rgba(24, 24, 27, 0.6);
+  
+  --color-border-primary: #52525b;
+  --color-border-secondary: #3f3f46;
+  --color-border-hover: #52525b;
+  
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #d4d4d8;
+  --color-text-muted: #a1a1a6;
+  --color-text-subtle: #71717a;
+  
+  --color-hover-bg: #27272a;
+  --color-hover-text: #ffffff;
 }
 
 @theme inline {
@@ -16,6 +34,53 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+  }
+}
+
+@layer components {
+  /* Card with semi-transparent background */
+  .card-base {
+    @apply rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5;
+  }
+
+  /* Card hover state 1 - for developer/skill lists */
+  .card-hover-1 {
+    @apply transition hover:border-zinc-600 hover:bg-zinc-900;
+  }
+
+  /* Card hover state 2 - for project lists */
+  .card-hover-2 {
+    @apply transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-white;
+  }
+
+  /* Full skill/tag badge */
+  .badge-skill {
+    @apply rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-white;
+  }
+
+  /* Inline skill tag */
+  .badge-inline {
+    @apply rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300 hover:border-zinc-600;
+  }
+
+  /* Non-interactive card with transparent background */
+  .card-static {
+    @apply rounded-xl border border-zinc-800 bg-zinc-900/60 px-5 py-4;
+  }
+
+  /* Search input field */
+  .search-input {
+    @apply flex items-center rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 transition focus-within:border-zinc-500;
+  }
+
+  /* Search results dropdown */
+  .search-results {
+    @apply absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl;
+  }
+
+  /* Graph visualization container */
+  .graph-container {
+    @apply h-150 w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950;
   }
 }
 

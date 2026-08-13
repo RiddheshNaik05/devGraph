@@ -77,7 +77,7 @@ export default function DeveloperGraph({
   }));
 
   return (
-    <div className="h-150 w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+    <div className="graph-container">
       <ReactFlow
         nodes={nodes}
         edges={edges}

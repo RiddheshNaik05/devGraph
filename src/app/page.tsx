@@ -64,7 +64,7 @@ export default async function Home() {
             <Link
               key={skill.id}
               href={`/skills/${skill.id}`}
-              className="rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
+              className="badge-skill"
             >
               {skill.name}
             </Link>
@@ -92,7 +92,7 @@ export default async function Home() {
             <Link
               key={developer.id}
               href={`/developers/${developer.id}`}
-              className="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition hover:-translate-y-0.5 hover:border-zinc-600 hover:bg-zinc-900"
+              className="group card-base card-hover-1 hover:-translate-y-0.5"
             >
               <div className="flex items-start justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-800 text-sm font-medium text-zinc-300">

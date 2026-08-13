@@ -102,7 +102,7 @@ export default async function SkillPage({ params }: SkillPageProps) {
               <Link
                 key={developer.id}
                 href={`/developers/${developer.id}`}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition hover:border-zinc-600 hover:bg-zinc-900"
+                className="card-base card-hover-1"
               >
                 <h3 className="font-medium">{developer.name}</h3>
 
@@ -134,7 +134,7 @@ export default async function SkillPage({ params }: SkillPageProps) {
               <Link
                 key={project.id}
                 href={`/projects/${project.id}`}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
+                className="card-base card-hover-2"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-medium">{project.name}</h3>

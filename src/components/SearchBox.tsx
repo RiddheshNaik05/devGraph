@@ -60,7 +60,7 @@ export default function SearchBox() {
 
   return (
     <div className="relative w-full max-w-2xl">
-      <div className="flex items-center rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 transition focus-within:border-zinc-500">
+      <div className="search-input">
         <span className="mr-3 text-lg text-zinc-500">⌕</span>
 
         <input
@@ -77,7 +77,7 @@ export default function SearchBox() {
       </div>
 
       {query.trim() && (
-        <div className="absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl">
+        <div className="search-results">
           {loading ? (
             <div className="px-4 py-5 text-sm text-zinc-500">
               Searching the developer graph...

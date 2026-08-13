@@ -159,7 +159,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
               <Link
                 key={skill.id}
                 href={`/skills/${skill.id}`}
-                className="rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
+                className="badge-skill"
               >
                 {skill.name}
               </Link>
@@ -177,7 +177,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
               <Link
                 key={project.id}
                 href={`/projects/${project.id}`}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
+                className="card-base card-hover-2"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-medium">{project.name}</h3>
@@ -208,7 +208,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
             {developer.companies.map((company) => (
               <div
                 key={company.id}
-                className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-5 py-4"
+                className="card-static"
               >
                 <p className="font-medium">{company.name}</p>
 
@@ -236,7 +236,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
               <Link
                 key={item.developer.id}
                 href={`/developers/${item.developer.id}`}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white p-5"
+                className="card-base card-hover-2"
               >
                 <h3 className="font-medium">{item.developer.name}</h3>
 
@@ -283,7 +283,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
             {data.recommendations.map((item) => (
               <div
                 key={item.developer.id}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5"
+                className="card-base"
               >
                 <div className="flex items-start justify-between">
                   <div>

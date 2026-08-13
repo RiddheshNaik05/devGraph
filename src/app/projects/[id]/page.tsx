@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <Link
                 key={skill.id}
                 href={`/skills/${skill.id}`}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300 hover:border-zinc-600"
+                className="badge-inline"
               >
                 {skill.name}
               </Link>
@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <Link
                 key={developer.id}
                 href={`/developers/${developer.id}`}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-zinc-600"
+                className="card-base card-hover-1"
               >
                 <h3 className="font-medium">{developer.name}</h3>
 
