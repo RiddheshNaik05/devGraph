@@ -49,3 +49,11 @@ Sarah Chen
                          │
                          └── WORKED_ON ──> Emma Thompson
 ```
+
+## Why a Graph Database?
+
+DevGraph is intentionally modeled as a graph because the most valuable
+questions in the application are about relationships and connections,
+rather than isolated records.
+
+...
