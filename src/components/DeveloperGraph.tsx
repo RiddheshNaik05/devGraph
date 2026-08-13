@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Background,
-  Controls,
-  MiniMap,
-  ReactFlow,
-  type Edge,
-  type Node,
-} from "@xyflow/react";
+import { Background, ReactFlow, type Edge, type Node } from "@xyflow/react";
 
 import "@xyflow/react/dist/style.css";
 
@@ -84,7 +77,7 @@ export default function DeveloperGraph({
   }));
 
   return (
-    <div className="h-[600px] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+    <div className="h-150 w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -92,24 +85,6 @@ export default function DeveloperGraph({
         attributionPosition="bottom-left"
       >
         <Background />
-
-        {/* <Controls
-          style={{
-            background: "#18181b",
-            border: "1px solid #3f3f46",
-            borderRadius: "8px",
-            overflow: "hidden",
-          }}
-        />
-
-        <MiniMap
-          style={{
-            background: "#18181b",
-            border: "1px solid #3f3f46",
-          }}
-          maskColor="rgba(255, 255, 255, 0.06)"
-          nodeColor="#52525b"
-        /> */}
       </ReactFlow>
     </div>
   );
