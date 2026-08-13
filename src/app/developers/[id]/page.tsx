@@ -156,12 +156,13 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
 
           <div className="mt-4 flex flex-wrap gap-2">
             {developer.skills.map((skill) => (
-              <span
+              <Link
                 key={skill.id}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300"
+                href={`/skills/${skill.id}`}
+                className="rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
               >
                 {skill.name}
-              </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -173,9 +174,10 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {developer.projects.map((project) => (
-              <div
+              <Link
                 key={project.id}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5"
+                href={`/projects/${project.id}`}
+                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-medium">{project.name}</h3>
@@ -192,7 +194,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
                     {project.description}
                   </p>
                 )}
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -231,9 +233,10 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {data.sharedSkills.map((item) => (
-              <div
+              <Link
                 key={item.developer.id}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5"
+                href={`/developers/${item.developer.id}`}
+                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white p-5"
               >
                 <h3 className="font-medium">{item.developer.name}</h3>
 
@@ -257,7 +260,7 @@ export default async function DeveloperPage({ params }: DeveloperPageProps) {
                     ))}
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

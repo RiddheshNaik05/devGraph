@@ -131,9 +131,10 @@ export default async function SkillPage({ params }: SkillPageProps) {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {skill.projects.map((project) => (
-              <div
+              <Link
                 key={project.id}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5"
+                href={`/projects/${project.id}`}
+                className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-zinc-600 hover:bg-zinc-800 hover:text-white"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-medium">{project.name}</h3>
@@ -150,7 +151,7 @@ export default async function SkillPage({ params }: SkillPageProps) {
                     {project.description}
                   </p>
                 )}
-              </div>
+              </Link>
             ))}
           </div>
         </section>
