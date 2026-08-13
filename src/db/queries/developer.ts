@@ -1,6 +1,15 @@
 import type { Node } from "neo4j-driver";
 import { driver } from "@/lib/cognodb";
 
+type DeveloperListItem = {
+  id: string;
+  name: string;
+  role: string;
+  location: string;
+  experience: number;
+  skills: string[];
+};
+
 export async function getDeveloper(id: string) {
   const session = driver.session();
 
@@ -46,6 +55,39 @@ export async function getDeveloper(id: string) {
         .filter(Boolean)
         .map((company) => company.properties),
     };
+  } finally {
+    await session.close();
+  }
+}
+
+export async function getDevelopers(): Promise<DeveloperListItem[]> {
+  const session = driver.session();
+
+  try {
+    const result = await session.run(
+      `
+      MATCH (d:Developer)
+
+      OPTIONAL MATCH (d)-[:HAS_SKILL]->(skill:Skill)
+
+      RETURN
+        d {
+          .id,
+          .name,
+          .role,
+          .location,
+          .experience
+        } AS developer,
+        collect(DISTINCT skill.name) AS skills
+
+      ORDER BY d.name
+      `,
+    );
+
+    return result.records.map((record) => ({
+      ...record.get("developer"),
+      skills: record.get("skills").filter(Boolean),
+    }));
   } finally {
     await session.close();
   }

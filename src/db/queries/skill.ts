@@ -45,3 +45,32 @@ export async function getSkill(id: string) {
     await session.close();
   }
 }
+
+export async function getPopularSkills() {
+  const session = driver.session();
+
+  try {
+    const result = await session.run(
+      `
+      MATCH (developer:Developer)-[:HAS_SKILL]->(skill:Skill)
+
+      RETURN
+        skill {
+          .id,
+          .name
+        } AS skill,
+        count(DISTINCT developer) AS developerCount
+
+      ORDER BY developerCount DESC, skill.name
+      LIMIT 6
+      `,
+    );
+
+    return result.records.map((record) => ({
+      ...record.get("skill"),
+      developerCount: record.get("developerCount").toNumber(),
+    }));
+  } finally {
+    await session.close();
+  }
+}

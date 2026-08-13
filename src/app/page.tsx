@@ -1,59 +1,7 @@
 import SearchBox from "@/components/SearchBox";
 import Link from "next/link";
-
-const developers = [
-  {
-    id: "dev-sarah",
-    name: "Sarah Chen",
-    role: "Senior Frontend Engineer",
-    location: "London",
-    skills: ["React", "TypeScript", "Next.js"],
-  },
-  {
-    id: "dev-rahul",
-    name: "Rahul Sharma",
-    role: "Full Stack Engineer",
-    location: "Bengaluru",
-    skills: ["React", "Node.js", "TypeScript"],
-  },
-  {
-    id: "dev-priya",
-    name: "Priya Patel",
-    role: "Frontend Engineer",
-    location: "Mumbai",
-    skills: ["React", "Next.js", "Tailwind CSS"],
-  },
-  {
-    id: "dev-alex",
-    name: "Alex Morgan",
-    role: "Backend Engineer",
-    location: "Berlin",
-    skills: ["Node.js", "Python", "PostgreSQL"],
-  },
-  {
-    id: "dev-emma",
-    name: "Emma Thompson",
-    role: "Product Engineer",
-    location: "London",
-    skills: ["React", "GraphQL", "Node.js"],
-  },
-  {
-    id: "dev-daniel",
-    name: "Daniel Kim",
-    role: "Full Stack Engineer",
-    location: "Seoul",
-    skills: ["React", "Node.js", "PostgreSQL"],
-  },
-];
-
-const popularSkills = [
-  { name: "React", id: "skill-react" },
-  { name: "TypeScript", id: "skill-typescript" },
-  { name: "Next.js", id: "skill-nextjs" },
-  { name: "Node.js", id: "skill-nodejs" },
-  { name: "Python", id: "skill-python" },
-  { name: "GraphQL", id: "skill-graphql" },
-];
+import { getDevelopers } from "@/db/queries/developer";
+import { getPopularSkills } from "@/db/queries/skill";
 
 function getInitials(name: string) {
   return name
@@ -62,7 +10,12 @@ function getInitials(name: string) {
     .join("");
 }
 
-export default function Home() {
+export default async function Home() {
+  const [developers, popularSkills] = await Promise.all([
+    getDevelopers(),
+    getPopularSkills(),
+  ]);
+
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100">
       {/* Header */}
